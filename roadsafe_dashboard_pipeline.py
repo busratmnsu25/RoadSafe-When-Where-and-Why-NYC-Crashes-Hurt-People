@@ -957,16 +957,35 @@ print("\n" + str(kpi.to_string(max_rows=25) if hasattr(kpi, "to_string") else kp
 print("\nDone. Results are in", os.path.join(PROJECT, "results"), "and charts in", os.path.join(PROJECT, "figures"))
 
 # ---------- open the interactive dashboard ----------
+# ---------- open the interactive dashboard ----------
 import webbrowser
+
+LIVE_URL = "https://github.io"
+TARGET_NAMES = {"roadsafe_dashboard.html", "index.html"}
+
 dash = None
-for cand in [os.path.join(PROJECT, "dashboard", "roadsafe_dashboard.html"), os.path.join(PROJECT, "roadsafe_dashboard.html")]:
-    if os.path.isfile(cand): dash = cand; break
+for cand in [
+    os.path.join(PROJECT, "dashboard", "roadsafe_dashboard.html"),
+    os.path.join(PROJECT, "roadsafe_dashboard.html"),
+]:
+    if os.path.isfile(cand):
+        dash = cand
+        break
+
 if dash is None:
-    for dirpath, dirnames, filenames in os.walk(PROJECT):
-        if "roadsafe_dashboard.html" in filenames: dash = os.path.join(dirpath, "roadsafe_dashboard.html"); break
+    for dirpath, _, filenames in os.walk(PROJECT):
+        for fname in filenames:
+            if fname.lower() in TARGET_NAMES:
+                dash = os.path.join(dirpath, fname)
+                break
+        if dash:
+            break
+
 if dash:
-    print("Opening the dashboard in your browser:", dash)
+    print("Opening the local dashboard in your browser:", dash)
     webbrowser.open("file:///" + os.path.abspath(dash).replace("\\", "/"))
 else:
-    print("Dashboard file roadsafe_dashboard.html not found – it is in the dashboard folder of the project ZIP.")
+    print("Local dashboard file not found. Opening live GitHub Pages dashboard:", LIVE_URL)
+    webbrowser.open(LIVE_URL)
+
 
