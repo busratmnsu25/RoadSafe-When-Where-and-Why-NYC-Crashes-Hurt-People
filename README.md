@@ -1,6 +1,6 @@
 # RoadSafe Atlas | NYC Traffic Collisions (2025)
 
-**RoadSafe Atlas** is an interactive data visualization dashboard analyzing **when, where, and why New York City traffic collisions hurt people** in 2025. Built for **CIS 444/544 (Group 01)** using NYC Open Data, the dashboard explores **547,729 source records** (85,559 collisions, 170,045 vehicles, and 292,125 people) across all five boroughs.
+**RoadSafe Atlas** is an interactive data visualization dashboard analyzing **when, where, and why New York City traffic collisions hurt people** in 2025. Built for **CIS 444/544** using NYC Open Data, the dashboard explores **547,729 source records** (85,559 collisions, 170,045 vehicles, and 292,125 people) across all five boroughs.
 
 ---
 
