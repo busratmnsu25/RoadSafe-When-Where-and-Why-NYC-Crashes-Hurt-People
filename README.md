@@ -25,7 +25,3 @@
 
 ---
 
-## How to Use
-
-1. Clone or download this repository.
-2. Open `index.html` in a modern web browser (or serve the folder locally using VS Code Live Server or `python -m http.server`).
